@@ -57,8 +57,3 @@ class Notificacion:
             raise ValueError("El mensaje no puede estar vacío")
         self.canal.enviar(self.paciente, self.mensaje)
 
-class CanalTelegram(CanalEnvio):
-    CAMPO, ETIQUETA = "telefono", "teléfono"
-
-    def _transmitir(self, paciente, mensaje):
-        print(f"[TELEGRAM] Para {paciente['telefono']}: {mensaje}")
