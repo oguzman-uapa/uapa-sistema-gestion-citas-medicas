@@ -77,3 +77,11 @@ def test_cp07_canal_telegram_envia_con_telefono_y_rechaza_sin_telefono(capsys):
     with pytest.raises(ValueError):
         Notificacion({"nombre": "Sin teléfono"}, MENSAJE, CanalTelegram()).enviar()
 
+
+
+# CP-08 - Rama feature/validar-formato-correo - Prueba unitaria (datos inválidos) - CA-2
+@pytest.mark.parametrize("correo", ["ana", "ana@", "@mail.com", "ana@mail", "ana @mail.com"])
+def test_cp08_rechaza_correo_con_formato_invalido(correo):
+    paciente = {"nombre": "Ana", "correo": correo}
+    with pytest.raises(ValueError):
+        Notificacion(paciente, MENSAJE, CanalCorreo()).enviar()
