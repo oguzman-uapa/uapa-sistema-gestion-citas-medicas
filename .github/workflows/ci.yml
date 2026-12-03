@@ -1,0 +1,35 @@
+name: Integración continua
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código del cambio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar pruebas y medir cobertura
+        run: python -m pytest pruebas -v --cov=src/notificaciones --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=90
+
+      - name: Medir complejidad del código
+        run: python -m radon cc src/notificaciones/notificaciones.py -s -a
+
+      - name: Guardar reporte de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-cobertura
+          path: coverage.xml
