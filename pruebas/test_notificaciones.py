@@ -61,7 +61,7 @@ def test_cp05_rechaza_datos_invalidos_con_error_controlado(paciente, mensaje):
     with pytest.raises(ValueError):
         Notificacion(paciente, mensaje, CanalCorreo()).enviar()
 
-# CP-06 | Prueba adicional tras el análisis de cobertura | CA-2
+# CP-06 - Prueba adicional tras el análisis de cobertura - CA-2
 @pytest.mark.parametrize("canal", [CanalSMS(), CanalWhatsApp()])
 def test_cp06_rechaza_paciente_sin_telefono_en_canales_telefonicos(canal):
     paciente = {"nombre": "Sin teléfono", "correo": "x@mail.com"}
@@ -69,7 +69,7 @@ def test_cp06_rechaza_paciente_sin_telefono_en_canales_telefonicos(canal):
         Notificacion(paciente, MENSAJE, canal).enviar()
 
 
-# Caso de uso 7 | Cambio de CI: nuevo canal Telegram | Prueba unitaria | CA-1 y CA-2
+# Caso de uso 7 - Cambio de CI: nuevo canal Telegram - Prueba unitaria - CA-1 y CA-2
 def test_cp07_canal_telegram_envia_con_telefono_y_rechaza_sin_telefono(capsys):
     from notificaciones import CanalTelegram
     Notificacion(PACIENTE, MENSAJE, CanalTelegram()).enviar()
