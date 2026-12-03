@@ -1,4 +1,3 @@
-import re
 from abc import ABC, abstractmethod
 
 
@@ -10,12 +9,8 @@ class CanalEnvio(ABC):
     def enviar(self, paciente, mensaje):
         if not paciente.get(self.CAMPO):
             raise ValueError(f"El paciente no tiene {self.ETIQUETA} registrado")
-        self._validar_contacto(paciente[self.CAMPO])
         self._validar_mensaje(mensaje)
         self._transmitir(paciente, mensaje)
-
-    def _validar_contacto(self, valor):
-        """Punto de extensión: los canales con formato propio lo sobrescriben."""
 
     def _validar_mensaje(self, mensaje):
         """Punto de extensión: los canales con reglas propias lo sobrescriben."""
@@ -26,10 +21,6 @@ class CanalEnvio(ABC):
 
 class CanalCorreo(CanalEnvio):
     CAMPO, ETIQUETA = "correo", "correo"
-
-    def _validar_contacto(self, valor):
-        if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", valor):
-            raise ValueError("El correo no tiene un formato válido")
 
     def _transmitir(self, paciente, mensaje):
         print(f"[CORREO] Para {paciente['correo']}: {mensaje}")
