@@ -67,3 +67,12 @@ def test_cp06_rechaza_paciente_sin_telefono_en_canales_telefonicos(canal):
     paciente = {"nombre": "Sin teléfono", "correo": "x@mail.com"}
     with pytest.raises(ValueError):
         Notificacion(paciente, MENSAJE, canal).enviar()
+
+
+# Caso de uso 7 | Cambio de CI: nuevo canal Telegram | Prueba unitaria | CA-1 y CA-2
+def test_cp07_canal_telegram_envia_con_telefono_y_rechaza_sin_telefono(capsys):
+    from notificaciones import CanalTelegram
+    Notificacion(PACIENTE, MENSAJE, CanalTelegram()).enviar()
+    assert capsys.readouterr().out.strip() == f"[TELEGRAM] Para 809-555-0101: {MENSAJE}"
+    with pytest.raises(ValueError):
+        Notificacion({"nombre": "Sin teléfono"}, MENSAJE, CanalTelegram()).enviar()
