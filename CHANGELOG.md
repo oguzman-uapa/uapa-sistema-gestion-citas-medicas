@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.0]
+### Agregado
+- Interfaz web con Flask y Bootstrap para enviar recordatorios por los cuatro canales.
+- Historial de envíos y mensajes de error claros.
+- Pruebas de integración CP-09 a CP-12.
+- README con instalación, ejecución y pruebas.
+### Mejorado
+- Validación de correo con expresión regular compilada una sola vez.
+
 ## [0.2.0]
 ### Agregado
 - Validación del formato del correo en `CanalCorreo` (hook `_validar_contacto` en `CanalEnvio`).
